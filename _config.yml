@@ -1,12 +1,14 @@
-remote_theme: pages-themes/minimal@v0.2.0
-plugins:
-  - jekyll-remote-theme
-
-title: ME5305 Ping Pong Turret
-description: Mechatronics portfolio
-show_downloads: false
-
-# Keep the firmware out of the Jekyll build (it is still in the repo)
+title: Ping Pong Turret
+description: ME 5305 Mechatronics III term project, Cal Poly, Fall 2026
+repo_url: https://github.com/mduperly/ME_5305_Term_Project
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+# The firmware and hardware files stay in the repo; Jekyll just doesn't process them
 exclude:
   - Term_Project/
+  - hardware/cad/
   - README.md
+  - images/

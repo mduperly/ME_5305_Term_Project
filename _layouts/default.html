@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }} · ME 5305</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">ME 5305 <span>·</span> Ping Pong Turret</a>
+      <nav>
+        <a href="#system-design">Design</a>
+        <a href="#electronics">Electronics</a>
+        <a href="#firmware">Firmware</a>
+        <a href="#validation">Validation</a>
+        <a href="#videos">Videos</a>
+        <a class="repo-btn" href="{{ site.repo_url }}">Repository ↗</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#system-design">Problem and system design</a></li>
+        <li><a href="#mechanical">Mechanical design</a></li>
+        <li><a href="#electronics">Electronics and PCB</a></li>
+        <li><a href="#the-j1-short">The J1 short</a></li>
+        <li><a href="#firmware">Firmware</a></li>
+        <li><a href="#validation">Validation</a></li>
+        <li><a href="#videos">Demonstration videos</a></li>
+        <li><a href="#results">Results and hindsight</a></li>
+        <li><a href="#files">Files and links</a></li>
+      </ol>
+    </aside>
+    <main class="content">
+      {{ content }}
+    </main>
+  </div>
+  <footer class="footer">
+    <p>Michael Duperly and Eric Lee · ME 5305 Mechatronics III · Cal Poly San Luis Obispo · Fall 2026</p>
+    <p><a href="{{ site.repo_url }}">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>
