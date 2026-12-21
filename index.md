@@ -43,7 +43,7 @@ We also wanted to be able to stop everything at any time, so none of the firmwar
 
 <div class="grid-2 match-45">
   <figure><img class="cover" src="{{ '/assets/img/robot-assembled.jpg' | relative_url }}" alt="The assembled turret on the bench"><figcaption><b>The finished turret.</b> Flywheel head on top of the yaw stage, with the ball tube running down the yaw stage and out the rear. The controller board and wiring sit on the base.</figcaption></figure>
-  <figure><img src="{{ '/assets/img/cad-turret-iso.png' | relative_url }}" alt="CAD model of the turret"><figcaption><b>CAD model.</b> The servo and crank sit under the platform and push balls up the tube into the flywheels. The two-bar linkage on the right turns the turret.</figcaption></figure>
+  <figure><img src="{{ '/assets/img/ping-bot.png' | relative_url }}" alt="CAD model of the turret"><figcaption><b>CAD model.</b> The servo and crank sit under the platform and push balls up the tube into the flywheels. The two-bar linkage on the right turns the turret.</figcaption></figure>
 </div>
 
 ### How the pieces fit together
@@ -90,9 +90,9 @@ The turret has three parts: a base that holds the board, the feed and the yaw mo
 - **Feed.** An SG90 servo drives a crank and piston at the bottom of a vertical tube. Balls wait in the tube, and one stroke pushes the bottom ball up into the wheels.
 
 <div class="grid-3">
-  <figure><img src="{{ '/assets/img/cad-full-1.png' | relative_url }}" alt="Full robot CAD, view 1"></figure>
-  <figure><img src="{{ '/assets/img/cad-full-2.png' | relative_url }}" alt="Full robot CAD, view 2"></figure>
-  <figure><img src="{{ '/assets/img/cad-full-3.png' | relative_url }}" alt="Full robot CAD, view 3"></figure>
+  <figure><img src="{{ '/assets/img/cad-1.png' | relative_url }}" alt="Full robot CAD, view 1"></figure>
+  <figure><img src="{{ '/assets/img/cad-2.png' | relative_url }}" alt="Full robot CAD, view 2"></figure>
+  <figure><img src="{{ '/assets/img/cad-3.png' | relative_url }}" alt="Full robot CAD, view 3"></figure>
 </div>
 <figcaption>Three views of the full robot, modeled in SolidWorks. The CAD files will be added to <code>hardware/cad/</code> in the repository.</figcaption>
 

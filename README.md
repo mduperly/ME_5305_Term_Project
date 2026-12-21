@@ -116,6 +116,5 @@ During development we also used temporary bench-test builds (a one-motor-at-a-ti
 
 ## Known issues
 
-- `main.h` defines a few constants twice (`FLYWHEEL_PCT`, `ENC_CPR`, `PUSH_ANGLE`…). The second definition is the one in effect.
 - The AS5047P flywheel encoders need SPI2 configured before `FW_SPEED_CHECK` can be enabled.
 - See the portfolio page for the hardware limitations we found.
