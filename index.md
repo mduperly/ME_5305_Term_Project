@@ -90,11 +90,11 @@ The turret has three parts: a base that holds the board, the feed and the yaw mo
 - **Feed.** An SG90 servo drives a crank and piston at the bottom of a vertical tube. Balls wait in the tube, and one stroke pushes the bottom ball up into the wheels.
 
 <div class="grid-3">
-  <figure><img src="{{ '/assets/img/cad-front.png' | relative_url }}" alt="Turret CAD, front view"></figure>
-  <figure><img src="{{ '/assets/img/cad-view-2.png' | relative_url }}" alt="Turret CAD, second view"></figure>
-  <figure><img src="{{ '/assets/img/cad-view-3.png' | relative_url }}" alt="Turret CAD, third view"></figure>
+  <figure><img src="{{ '/assets/img/cad-front.png' | relative_url }}" alt="Full robot CAD, view 1"></figure>
+  <figure><img src="{{ '/assets/img/cad-view-2.png' | relative_url }}" alt="Full robot CAD, view 2"></figure>
+  <figure><img src="{{ '/assets/img/cad-view-3.png' | relative_url }}" alt="Full robot CAD, view 3"></figure>
 </div>
-<figcaption>Turret CAD (Fusion). The CAD files will be added to <code>hardware/cad/</code> in the repository.</figcaption>
+<figcaption>Three views of the full robot in Fusion: base and feed column, yaw stage and linkage, and the flywheel head. The CAD files will be added to <code>hardware/cad/</code> in the repository.</figcaption>
 
 ## Electronics and PCB {#electronics}
 
@@ -371,4 +371,7 @@ This established that the repaired power path was sound before we connected the 
 | Rev 1F Fusion design | [`hardware/rev1f/Project_Rev_1F.f3z`](https://github.com/mduperly/ME_5305_Term_Project/blob/main/hardware/rev1f/Project_Rev_1F.f3z) |
 | Build, flash and run instructions | [README](https://github.com/mduperly/ME_5305_Term_Project#readme) |
 
-**Team.** Michael Duperly led the PCB and electrical design, bring-up and rework, and designed the flywheel motor mounts and the two-piece flywheels. Eric Lee led the firmware and most of the mechanical design.
+**Team.**
+
+- **Michael Duperly** led the electrical side: the Rev 1F schematic and 4-layer layout, part selection, the JLCPCB order, board bring-up, the J1 short diagnosis and rework, and the ESC configuration. On the mechanical side he designed the flywheel head's motor mounts and the two-piece flywheels (rigid hub and rim with a TPU tire).
+- **Eric Lee** led the firmware: the driver classes, the `Launch` and `YawHoming` state machines, yaw control, the auto sequence and the tuning that got the full system working for the demo. He also designed most of the robot's mechanical structure, including the base, yaw stage and linkage, and the ball feed.

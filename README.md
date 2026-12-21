@@ -63,7 +63,7 @@ ME_5305_Term_Project/
 
 ## Toolchain
 
-- **STM32CubeIDE** (we used the 2.x release with workspace 2.2.0) with the GNU Arm toolchain it bundles
+- **STM32CubeIDE 2.2.0** (build 29186) with the GNU Arm toolchain it bundles
 - **STM32Cube FW_F4 V1.28.3** HAL package, CubeMX 6.18.1 (both via CubeIDE)
 - **ST-LINK** programmer (we used the ST-LINK on a Nucleo board with its CN2 jumpers removed)
 - **PuTTY** or any serial terminal at 115200 baud
