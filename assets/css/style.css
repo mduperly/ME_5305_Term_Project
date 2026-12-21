@@ -85,10 +85,21 @@ pre code{background:none;padding:0;color:inherit;font-size:inherit}
 .video-card .watch{font-size:15px;color:var(--body);margin:10px 0 0}
 .video-card .watch b{color:var(--accent)}
 .vids-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.vids-2 video{max-height:560px;object-fit:contain;background:#0d1320}
+.vids-2 video{object-fit:contain;justify-self:center}
 
 .footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;padding:28px 24px}
 .footer p{margin:4px 0}
+
+/* matched image sizes */
+.match-45 img{aspect-ratio:4/5;object-fit:contain;background:#fff}
+.match-45 img.cover{object-fit:cover}
+.grid-3 img{aspect-ratio:5/7;object-fit:contain}
+figure.narrow{max-width:760px;margin-left:auto;margin-right:auto}
+figure.narrow img{border:0}
+figure.narrow-tall{max-width:420px;margin-left:auto;margin-right:auto}
+/* keep portrait videos inside the window */
+.video-card figure video,.vids-2 video{max-height:72vh;width:auto;max-width:100%;margin:0 auto;background:#0d1320}
+.video-card figure{text-align:center}
 
 @media (max-width:960px){
   .layout{grid-template-columns:1fr;gap:0}
