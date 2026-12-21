@@ -94,6 +94,8 @@ pre code{background:none;padding:0;color:inherit;font-size:inherit}
 .match-45 img{aspect-ratio:4/5;object-fit:contain;background:#fff}
 .match-45 img.cover{object-fit:cover}
 .grid-3 img{aspect-ratio:5/7;object-fit:contain}
+/* same-height wide pairs */
+.match-wide img{aspect-ratio:16/8.8;object-fit:contain;background:#fff}
 figure.narrow{max-width:760px;margin-left:auto;margin-right:auto}
 figure.narrow img{border:0}
 figure.narrow-tall{max-width:420px;margin-left:auto;margin-right:auto}

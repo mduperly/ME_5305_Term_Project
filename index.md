@@ -43,7 +43,7 @@ We also wanted to be able to stop everything at any time, so none of the firmwar
 
 <div class="grid-2 match-45">
   <figure><img class="cover" src="{{ '/assets/img/robot-assembled.jpg' | relative_url }}" alt="The assembled turret on the bench"><figcaption><b>The finished turret.</b> Flywheel head on top of the yaw stage, with the ball tube running down the yaw stage and out the rear. The controller board and wiring sit on the base.</figcaption></figure>
-  <figure><img src="{{ '/assets/img/ping-bot.png' | relative_url }}" alt="CAD model of the turret"><figcaption><b>CAD model.</b> The servo and crank sit under the platform and push balls up the tube into the flywheels. The two-bar linkage on the right turns the turret.</figcaption></figure>
+  <figure><img src="{{ '/assets/img/ping-bot.png' | relative_url }}" alt="CAD model of the turret"><figcaption><b>CAD model.</b> The servo and crank at the bottom of the column under the platform push balls up the tube into the flywheels.</figcaption></figure>
 </div>
 
 ### How the pieces fit together
@@ -89,12 +89,14 @@ The turret has three parts: a base that holds the board, the feed and the yaw mo
 - **Yaw drive.** The Pittman gearmotor turns the stage through a two-bar linkage. This was the least successful part of the mechanical design (see [limitations](#results)).
 - **Feed.** An SG90 servo drives a crank and piston at the bottom of a vertical tube. Balls wait in the tube, and one stroke pushes the bottom ball up into the wheels.
 
+<figure>
 <div class="grid-3">
-  <figure><img src="{{ '/assets/img/cad-1.png' | relative_url }}" alt="Full robot CAD, view 1"></figure>
-  <figure><img src="{{ '/assets/img/cad-2.png' | relative_url }}" alt="Full robot CAD, view 2"></figure>
-  <figure><img src="{{ '/assets/img/cad-3.png' | relative_url }}" alt="Full robot CAD, view 3"></figure>
+  <figure><img src="{{ '/assets/img/robot-cad-1.png' | relative_url }}" alt="Full robot CAD, view 1"></figure>
+  <figure><img src="{{ '/assets/img/robot-cad-2.png' | relative_url }}" alt="Full robot CAD, view 2"></figure>
+  <figure><img src="{{ '/assets/img/robot-cad-3.png' | relative_url }}" alt="Full robot CAD, view 3"></figure>
 </div>
 <figcaption>Three views of the full robot, modeled in SolidWorks. The CAD files will be added to <code>hardware/cad/</code> in the repository.</figcaption>
+</figure>
 
 ## Electronics and PCB {#electronics}
 
@@ -150,16 +152,16 @@ Signals are routed on the top and bottom layers, and the two inner layers are th
 </figure>
 
 <div class="grid-2">
-  <figure><img src="{{ '/assets/img/pcb-3d-top-v2.png' | relative_url }}" alt="Top view 3D render of Rev 1F"><figcaption><b>Top view in Fusion.</b></figcaption></figure>
-  <figure><img src="{{ '/assets/img/pcb-assembled-top-v2.jpg' | relative_url }}" alt="Assembled Rev 1F board"><figcaption><b>The board as delivered by JLCPCB.</b></figcaption></figure>
+  <figure><img src="{{ '/assets/img/pcb-3d-top-v3.png' | relative_url }}" alt="Top view 3D render of Rev 1F"><figcaption><b>Top view in Fusion.</b></figcaption></figure>
+  <figure><img src="{{ '/assets/img/pcb-assembled-top-v3.jpg' | relative_url }}" alt="Assembled Rev 1F board"><figcaption><b>The board as delivered by JLCPCB.</b></figcaption></figure>
 </div>
 
-<div class="grid-2">
-  <figure class="tall"><img src="{{ '/assets/img/electronics-wired-1.jpg' | relative_url }}" alt="Rev 1F mounted and wired on the robot"><figcaption><b>Board A mounted in its enclosure on the robot.</b></figcaption></figure>
-  <figure class="tall"><img src="{{ '/assets/img/electronics-wired-2.jpg' | relative_url }}" alt="Front view of the wired board"><figcaption><b>Front view of the wiring.</b></figcaption></figure>
-</div>
+<figure class="narrow-tall">
+  <img src="{{ '/assets/img/electronics-wired-2.jpg' | relative_url }}" alt="Rev 1F mounted and wired on the robot">
+  <figcaption><b>Board A mounted and wired on the robot.</b></figcaption>
+</figure>
 
-The full schematic is in the repository: [hardware/rev1f/Schematic_Rev_1F.pdf]({{ '/hardware/rev1f/Schematic_Rev_1F.pdf' | relative_url }}), along with the BOM, placement file, Gerbers and the Fusion design.
+The full schematic is in the repository: [hardware/rev1f/Schematic_Rev_1F.pdf]({{ '/hardware/rev1f/Schematic_Rev_1F.pdf' | relative_url }}), along with a dimensioned drawing of the board ([PCB_Dimensions.pdf]({{ '/hardware/rev1f/PCB_Dimensions.pdf' | relative_url }})), the BOM, placement file, Gerbers and the Fusion design.
 
 ### The J1 short {#the-j1-short}
 
@@ -167,7 +169,7 @@ Both assembled boards came back from JLCPCB with VIN, GND and +3.3 V shorted tog
 
 To find the cause, we compared our drill file with the production files JLC actually used. Our footprint for the barrel jack (J1) only had round holes, but JLC's CAM step had added three plated slots at J1. Those slots cut about 0.23 mm into the inner GND plane (layer 2) and the +3.3 V plane (layer 3), and their plating tied both planes to the jack pins and to each other. To confirm it, we cut the J1 corner off a spare board, and the short went away.
 
-<div class="grid-2">
+<div class="grid-2 match-wide">
   <figure><img src="{{ '/assets/img/j1-jlc-slots.png' | relative_url }}" alt="JLC production slots on the inner layers"><figcaption><b>From JLC's production files.</b> Grey: the slots JLC added. Red: plane copper of another net inside each slot.</figcaption></figure>
   <figure><img src="{{ '/assets/img/j1-spare-corner-cut.jpg' | relative_url }}" alt="Spare board with the J1 corner cut off"><figcaption><b>The test that confirmed it:</b> with the J1 corner cut off, the spare board's short was gone.</figcaption></figure>
 </div>
@@ -378,7 +380,6 @@ This confirmed the repaired power path was fine before we connected the programm
 - **The SG90 is marginal for the feed crank.** Near both ends of its travel the crank and connecting rod line up, and the servo struggles. A full stroke sometimes needed help.
 - **The yaw stage needs 70–95 % duty to move at all.** That leaves a narrow control range, so the turret settles into the deadband instead of tracking smoothly. Aim angles are also gearbox-shaft angles, not turret angles, because the linkage is nonlinear and we didn't map it.
 - **The flywheels can't launch above roughly 50 % throttle.** They spin steadily at 50 %, but a ball pushed through slows them down and they cut out. We think accelerating back up to speed draws more current than the supply can give, but we didn't confirm the cause.
-- **USB isn't used yet.** The board's USB port is set up and could be used, but we relied on the UART console for now. Once we no longer need the ST-LINK, USB would be the more convenient connection.
 
 ### With hindsight
 
@@ -386,6 +387,7 @@ This confirmed the repaired power path was fine before we connected the programm
 - **Choose actuators from measured loads.** We'd measure the stage friction and feed force first, then pick a stronger servo (an MG90S or a small geared DC motor) and a yaw drive with a direct or belt connection instead of the linkage, so a simple PI controller works at moderate duty.
 - **Move the break beam to the barrel exit,** so it can confirm each shot and tell when the next ball is ready.
 - **Close the flywheel speed loop** with the encoders that are already on the robot.
+- **Use the board's USB port for the console.** It's already set up on the board, but we stuck with the UART console while we were still flashing over the ST-LINK. Once that's done, USB would be the more convenient connection.
 
 ## Files and links {#files}
 
@@ -394,7 +396,9 @@ This confirmed the repaired power path was fine before we connected the programm
 | Firmware (STM32CubeIDE project) | [`Term_Project/`](https://github.com/mduperly/ME_5305_Term_Project/tree/main/Term_Project) |
 | CubeMX configuration | [`Term_Project/Term_Project.ioc`](https://github.com/mduperly/ME_5305_Term_Project/blob/main/Term_Project/Term_Project.ioc) |
 | Rev 1F schematic | [`hardware/rev1f/Schematic_Rev_1F.pdf`]({{ '/hardware/rev1f/Schematic_Rev_1F.pdf' | relative_url }}) |
+| Rev 1F PCB dimensions | [`hardware/rev1f/PCB_Dimensions.pdf`]({{ '/hardware/rev1f/PCB_Dimensions.pdf' | relative_url }}) |
 | Rev 1F fabrication files (Gerbers, BOM, placement) | [`hardware/rev1f/`](https://github.com/mduperly/ME_5305_Term_Project/tree/main/hardware/rev1f) |
+| Mechanical CAD (SolidWorks) | [`hardware/cad/`](https://github.com/mduperly/ME_5305_Term_Project/tree/main/hardware/cad) (to be added) |
 | Rev 1F Fusion design | [`hardware/rev1f/Project_Rev_1F.f3z`](https://github.com/mduperly/ME_5305_Term_Project/blob/main/hardware/rev1f/Project_Rev_1F.f3z) |
 | Build, flash and run instructions | [README](https://github.com/mduperly/ME_5305_Term_Project#readme) |
 
